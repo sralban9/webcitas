@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Encuentros 💘</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PROTECCIÓN DE LOGIN -->
+  <script>
+    if (!localStorage.getItem("user")) {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body>
+
+<div class="app">
+  <h1>💘 Encuentros</h1>
+  <p>Bienvenido, <b id="username"></b></p>
+
+  <button onclick="logout()" style="background:#333;color:white;">
+    Cerrar sesión
+  </button>
+
+  <div class="card">
+    <img id="photo" src="">
+    <h2 id="name"></h2>
+    <p id="age"></p>
+  </div>
+
+  <div class="buttons">
+    <button class="no" onclick="dislike()">❌</button>
+    <button class="yes" onclick="like()">❤️</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+  document.getElementById("username").innerText =
+    localStorage.getItem("user");
+</script>
+
+</body>
+</html>
